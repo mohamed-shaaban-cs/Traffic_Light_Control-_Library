@@ -16,6 +16,19 @@ namespace Traffic_Light_Control__Library
 {
     public partial class ctrlTrafficLight : UserControl
     {
+        public enum enBoolen { False = 0,True = 1 }
+
+        bool _CounterVisible = true;
+        bool CounterVisible
+        {
+            get { return _CounterVisible; }
+            set 
+            {    
+                _CounterVisible = value;
+                lblTimer.Visible = _CounterVisible;
+            }
+        }
+
         public enum enLightColors { Red = 0 , Orange = 1 , Green = 2 }
         enLightColors _CurrentLightColor = enLightColors.Red;
         enLightColors previousLightColor;
