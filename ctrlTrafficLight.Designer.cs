@@ -70,6 +70,7 @@
             // 
             // ctrlTrafficLight
             // 
+            this.BackColor = System.Drawing.Color.Transparent;
             this.Controls.Add(this.lblTimer);
             this.Controls.Add(this.picTrafficLight);
             this.Name = "ctrlTrafficLight";

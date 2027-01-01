@@ -16,10 +16,62 @@ namespace Traffic_Light_Control__Library
 {
     public partial class ctrlTrafficLight : UserControl
     {
-        public enum enBoolen { False = 0,True = 1 }
+
+        #region Change Traffic Light Images
+
+        private Image _RedImage = Properties.Resources.red;
+        [Category("Traffic Light Images")]
+        public Image RedImage
+        {
+            get { return _RedImage; }
+            set
+            {
+                _RedImage = value ?? Properties.Resources.red;
+                if (_CurrentLightColor == enLightColors.Red)
+                    picTrafficLight.Image = _RedImage;
+            }
+        }
+
+        private Image _OrangeImage = Properties.Resources.Orange;
+        [Category("Traffic Light Images")]
+        public Image OrangeImage
+        {
+            get { return _OrangeImage; }
+            set
+            {
+                _OrangeImage = value ?? Properties.Resources.Orange;
+                if (_CurrentLightColor == enLightColors.Orange)
+                    picTrafficLight.Image = _OrangeImage;
+            }
+        }
+
+        private Image _GreenImage = Properties.Resources.Green;
+        [Category("Traffic Light Images")]
+        public Image GreenImage
+        {
+            get { return _GreenImage; }
+            set
+            {
+                _GreenImage = value ?? Properties.Resources.Green;
+                if (_CurrentLightColor == enLightColors.Green)
+                    picTrafficLight.Image = _GreenImage;
+            }
+        }
+        
+        [Category("Traffic Light Images")]
+        public PictureBoxSizeMode SizeMode
+        {
+            get { return picTrafficLight.SizeMode; }
+            set
+            {
+                picTrafficLight.SizeMode = value;
+            }
+        }
+
+        #endregion
 
         bool _CounterVisible = true;
-        bool CounterVisible
+        public bool CounterVisible
         {
             get { return _CounterVisible; }
             set 
@@ -41,20 +93,20 @@ namespace Traffic_Light_Control__Library
                 switch (_CurrentLightColor)
                 {
                     case enLightColors.Red:
-                        picTrafficLight.Image = Properties.Resources.red;
+                        picTrafficLight.Image = _RedImage;
                         lblTimer.ForeColor = Color.Red;
                         break;
                     case enLightColors.Orange:
-                        picTrafficLight.Image = Properties.Resources.Orange;
+                        picTrafficLight.Image = _OrangeImage;
                         lblTimer.ForeColor = Color.Orange;
                         break;
                     case enLightColors.Green:
-                        picTrafficLight.Image = Properties.Resources.Green;
+                        picTrafficLight.Image = _GreenImage;
                         lblTimer.ForeColor = Color.Green;
                         break;
 
                     default:
-                        picTrafficLight.Image = Properties.Resources.red;
+                        picTrafficLight.Image = _RedImage;
                         lblTimer.ForeColor = Color.Red;
                         break;
                 }
@@ -73,6 +125,8 @@ namespace Traffic_Light_Control__Library
 
         public int GreenTime { get { return _GreenTime; } set { _GreenTime = value; } }
 
+#region Eventes Lights Changed
+
         public class TrafficLightEventArgs : EventArgs
         {
             public enLightColors CurentLight { get; }
@@ -89,7 +143,6 @@ namespace Traffic_Light_Control__Library
         }
 
 
-        //Eventes Lights Changed
         public event EventHandler<TrafficLightEventArgs> RedLightOn;
         public event EventHandler<TrafficLightEventArgs> OrangeLightOn;
         public event EventHandler<TrafficLightEventArgs> GreenLightOn;
@@ -137,12 +190,13 @@ namespace Traffic_Light_Control__Library
             NumberOfScoundRealTime?.Invoke(this, e);
         }
 
-
+        #endregion
 
         public ctrlTrafficLight()
         {
             InitializeComponent();  
-            picTrafficLight.Image = Properties.Resources.red;
+          
+
         }
 
         public int GetCurrentLightDuration()
